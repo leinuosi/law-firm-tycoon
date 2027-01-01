@@ -1,0 +1,18 @@
+name: rename
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f lu-suo-di-guo-gong-kai-wang-zhan-ban.html ]; then
+            mv -f lu-suo-di-guo-gong-kai-wang-zhan-ban.html index.html
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add -A
+            git commit -m "Rename game file to index.html"
+            git push
+          fi
